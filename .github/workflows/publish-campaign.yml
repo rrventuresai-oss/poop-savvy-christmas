@@ -1,0 +1,36 @@
+name: publish-campaign
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Fetch built page
+        run: |
+          curl -fsSL --retry 3 -o /tmp/index.html https://files.catbox.moe/4fefpf.html
+          test -s /tmp/index.html
+          grep -q 'Poop Savvy' /tmp/index.html
+          wc -c /tmp/index.html
+
+      - name: Publish to gh-pages
+        run: |
+          git config user.name 'publish-bot'
+          git config user.email 'actions@users.noreply.github.com'
+          git checkout --orphan gh-pages
+          git rm -rf . || true
+          cp /tmp/index.html index.html
+          printf 'Poop Savvy Christmas 2026 campaign page.\n' > README.md
+          git add index.html README.md
+          git commit -m 'Publish Christmas campaign page'
+          git push -f origin gh-pages
