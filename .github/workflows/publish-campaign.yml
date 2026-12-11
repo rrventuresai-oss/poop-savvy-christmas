@@ -18,7 +18,7 @@ jobs:
 
       - name: Fetch built page
         run: |
-          curl -fsSL --retry 3 -o /tmp/index.html https://files.catbox.moe/x1f4b4.html
+          curl -fsSL --retry 3 -o /tmp/index.html https://files.catbox.moe/k8xmf6.html
           test -s /tmp/index.html
           grep -q 'Poop Savvy' /tmp/index.html
           wc -c /tmp/index.html
