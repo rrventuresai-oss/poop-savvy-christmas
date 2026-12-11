@@ -30,7 +30,8 @@ jobs:
           git checkout --orphan gh-pages
           git rm -rf . || true
           cp /tmp/index.html index.html
+          printf 'christmas.poop-savvy.com\n' > CNAME
           printf 'Poop Savvy Christmas 2026 campaign page.\n' > README.md
-          git add index.html README.md
+          git add index.html CNAME README.md
           git commit -m 'Publish Christmas campaign page'
           git push -f origin gh-pages
