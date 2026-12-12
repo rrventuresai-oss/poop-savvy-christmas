@@ -16,12 +16,14 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Fetch built page
+      - name: Copy page from this repo
         run: |
-          curl -fsSL --retry 3 -o /tmp/index.html https://files.catbox.moe/r9rtsw.html
+          # The page now lives in site/ on main, so edits here are what go live.
+          cp site/index.html /tmp/index.html
+          cp site/og.png /tmp/og.png
           test -s /tmp/index.html
           grep -q 'Poop Savvy' /tmp/index.html
-          wc -c /tmp/index.html
+          wc -c /tmp/index.html /tmp/og.png
 
       - name: Publish to gh-pages
         run: |
@@ -30,8 +32,9 @@ jobs:
           git checkout --orphan gh-pages
           git rm -rf . || true
           cp /tmp/index.html index.html
+          cp /tmp/og.png og.png
           printf 'christmas.poop-savvy.com\n' > CNAME
           printf 'Poop Savvy Christmas 2026 campaign page.\n' > README.md
-          git add index.html CNAME README.md
+          git add index.html og.png CNAME README.md
           git commit -m 'Publish Christmas campaign page'
           git push -f origin gh-pages
